@@ -1,0 +1,824 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fitnesT — Твой персональный фитнес-гид</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Подключение иконок Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-slate-950">
+
+    <!-- Навигационная панель -->
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-slate-950 shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="dumbbell" class="w-6 h-6 stroke-[2.5]"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                        fitnesT
+                    </span>
+                </a>
+
+                <!-- Десктопное меню -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#programs" class="hover:text-brand-400 transition-colors">Программы</a>
+                    <a href="#timer" class="hover:text-brand-400 transition-colors">Таймер & План</a>
+                    <a href="#calculator" class="hover:text-brand-400 transition-colors">Калькулятор</a>
+                </nav>
+
+                <!-- Кнопка действия + мобильное меню -->
+                <div class="flex items-center gap-3">
+                    <a href="#timer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-brand-500/20">
+                        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        Начать тренировку
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-300 hover:bg-slate-800 focus:outline-none" aria-label="Меню">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#programs" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Программы тренировок</a>
+            <a href="#timer" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Таймер и Чек-лист</a>
+            <a href="#calculator" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Калькулятор калорий и ИМТ</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран (Hero Section) -->
+        <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+            <!-- Фоновые декоративные градиенты -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-brand-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-brand-400 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                            Умный подход к телу
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            Создай лучшую версию <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-300">самого себя</span>
+                        </h1>
+                        <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Готовые программы для дома и зала, встроенный таймер интервалов, интерактивный трекер подходов и расчет нормы калорий в одном месте.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#programs" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-base transition-all shadow-xl shadow-brand-500/25 flex items-center justify-center gap-2">
+                                Выбрать программу
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#timer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="timer" class="w-5 h-5 text-brand-400"></i>
+                                Открыть таймер
+                            </a>
+                        </div>
+
+                        <!-- Статистика -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">25+</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Программ</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-brand-400">100%</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Бесплатно</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">HIIT</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Таймер отдыха</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка-превью -->
+                    <div class="relative mx-auto w-full max-w-lg">
+                        <div class="rounded-3xl overflow-hidden bg-slate-900 border border-slate-800 shadow-2xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x600/0f172a/22c55e?text=fitnesT+Workout';"
+                                alt="Тренировка в зале" 
+                                class="w-full h-72 sm:h-80 object-cover opacity-90"
+                            >
+                            <div class="p-6 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xs font-semibold text-brand-400 uppercase">Тренировка дня</span>
+                                        <h3 class="text-lg font-bold text-white mt-0.5">Взрывной Full-Body HIIT</h3>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-xl bg-brand-500/10 text-brand-400 text-xs font-bold border border-brand-500/20">
+                                        35 мин • ~420 ккал
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm text-slate-400 pt-2 border-t border-slate-800">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="flame" class="w-4 h-4 text-orange-400"></i> Высокая интенсивность</span>
+                                    <button onclick="loadWorkoutPreset('fullbody')" class="text-brand-400 hover:text-brand-300 font-semibold flex items-center gap-1">
+                                        Загрузить в план <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция программ тренировок -->
+        <section id="programs" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <h2 class="text-3xl font-extrabold tracking-tight text-white">Программы тренировок</h2>
+                        <p class="text-slate-400 mt-2">Выберите направление и нажмите «В мой план», чтобы начать заниматься прямо сейчас.</p>
+                    </div>
+
+                    <!-- Фильтры категорий -->
+                    <div class="flex flex-wrap gap-2" id="category-filters">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 text-slate-950 transition-all">
+                            Все
+                        </button>
+                        <button data-filter="strength" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                            Силовые
+                        </button>
+                        <button data-filter="cardio" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                            Кардио & HIIT
+                        </button>
+                        <button data-filter="home" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                            Без инвентаря
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Сетка карточек программ -->
+                <div id="programs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточки генерируются через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивная зона: Таймер и Трекер упражнений -->
+        <section id="timer" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white">Интерактивная тренировка</h2>
+                    <p class="text-slate-400 mt-2">Засекайте время отдыха между подходами и отмечайте выполненные упражнения.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Блок 1: Секундомер / Таймер отдыха -->
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-sm font-bold uppercase tracking-wider text-brand-400 flex items-center gap-2">
+                                <i data-lucide="timer" class="w-4 h-4"></i> Таймер отдыха
+                            </span>
+                            <span id="timer-status" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">
+                                Готов
+                            </span>
+                        </div>
+
+                        <!-- Дисплей времени -->
+                        <div class="my-8 text-center">
+                            <div id="timer-display" class="text-6xl sm:text-7xl font-black tracking-tighter text-white font-mono">
+                                01:00
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">Выберите интервал или запустите отсчет</p>
+                        </div>
+
+                        <!-- Быстрые пресеты времени -->
+                        <div class="grid grid-cols-4 gap-2 mb-6">
+                            <button onclick="setTimer(30)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors">30 сек</button>
+                            <button onclick="setTimer(60)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors">1 мин</button>
+                            <button onclick="setTimer(90)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors">1.5 мин</button>
+                            <button onclick="setTimer(120)" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-slate-200 transition-colors">2 мин</button>
+                        </div>
+
+                        <!-- Кнопки управления таймером -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="start-pause-btn" onclick="toggleTimer()" class="py-3.5 px-4 rounded-2xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-base transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20">
+                                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                                <span>Старт</span>
+                            </button>
+                            <button onclick="resetTimer()" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                                <span>Сброс</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Блок 2: Трекер текущей тренировки -->
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h3 id="active-workout-title" class="text-xl font-bold text-white">Мой план тренировки</h3>
+                                <p class="text-xs text-slate-400 mt-1">Отмечайте выполненные упражнения или добавляйте свои</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="progress-badge" class="px-3 py-1.5 rounded-xl bg-brand-500/15 text-brand-400 text-xs font-bold">
+                                    Выполнено: 0%
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Прогресс-бар -->
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-6">
+                            <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Форма добавления своего упражнения -->
+                        <form id="add-exercise-form" class="flex flex-col sm:flex-row gap-2.5 mb-6">
+                            <input 
+                                type="text" 
+                                id="new-exercise-name" 
+                                placeholder="Название (например: Приседания)" 
+                                required
+                                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                            >
+                            <input 
+                                type="text" 
+                                id="new-exercise-reps" 
+                                placeholder="Подходы (4x12)" 
+                                required
+                                class="sm:w-36 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
+                            >
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-brand-500 hover:text-slate-950 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Добавить
+                            </button>
+                        </form>
+
+                        <!-- Список упражнений -->
+                        <div id="exercise-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                            <!-- Элементы добавляются через JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Калькулятор ИМТ и дневной нормы калорий -->
+        <section id="calculator" class="py-16 bg-slate-900/50 border-t border-slate-800/80">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <div class="text-center mb-8">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Умная аналитика</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Калькулятор ИМТ и Калорий</h2>
+                        <p class="text-slate-400 text-sm mt-2">Узнайте свой индекс массы тела и оптимальную норму калорий для вашей цели.</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Пол</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="selectGender('male')" id="btn-male" class="gender-btn py-2.5 rounded-xl bg-brand-500 text-slate-950 font-bold text-sm transition-all">Мужчина</button>
+                                    <button type="button" onclick="selectGender('female')" id="btn-female" class="gender-btn py-2.5 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm transition-all">Женщина</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label for="calc-age" class="block text-xs font-semibold text-slate-400 mb-1">Возраст</label>
+                                    <input type="number" id="calc-age" value="28" min="14" max="100" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-brand-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="calc-height" class="block text-xs font-semibold text-slate-400 mb-1">Рост (см)</label>
+                                    <input type="number" id="calc-height" value="178" min="120" max="230" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-brand-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="calc-weight" class="block text-xs font-semibold text-slate-400 mb-1">Вес (кг)</label>
+                                    <input type="number" id="calc-weight" value="75" min="35" max="250" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-brand-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="calc-activity" class="block text-xs font-semibold text-slate-400 mb-1.5">Уровень активности</label>
+                                <select id="calc-activity" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-brand-500 focus:outline-none">
+                                    <option value="1.2">Минимальный (сидячая работа)</option>
+                                    <option value="1.375">Легкий (1-3 тренировки в неделю)</option>
+                                    <option value="1.55" selected>Средний (3-5 тренировок в неделю)</option>
+                                    <option value="1.725">Высокий (6-7 тренировок в неделю)</option>
+                                </select>
+                            </div>
+
+                            <button onclick="calculateMetrics()" class="w-full py-3 rounded-2xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-brand-500/20">
+                                Рассчитать показатели
+                            </button>
+                        </div>
+
+                        <!-- Результаты расчета -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+                            <div>
+                                <span class="text-xs text-slate-400">Ваш индекс массы тела (ИМТ)</span>
+                                <div class="flex items-baseline gap-3 mt-1">
+                                    <span id="res-bmi" class="text-4xl font-black text-white">23.7</span>
+                                    <span id="res-bmi-status" class="px-2.5 py-0.5 rounded-lg bg-brand-500/20 text-brand-400 text-xs font-bold">Нормальный вес</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-4 border-t border-slate-800/80">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Для похудения:</span>
+                                    <span id="res-cut" class="font-bold text-emerald-400">2 150 ккал</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Поддержание формы:</span>
+                                    <span id="res-maintain" class="font-bold text-white">2 680 ккал</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Для набора массы:</span>
+                                    <span id="res-bulk" class="font-bold text-sky-400">3 080 ккал</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <i data-lucide="dumbbell" class="w-5 h-5 text-brand-500"></i>
+                <span class="font-bold text-slate-300">fitnesT</span>
+                <span>© 2026 Тимур ОЧ. Все права защищены.</span>
+            </div>
+            <div class="text-xs text-center sm:text-right space-y-1">
+                <p class="text-slate-300 font-semibold">Сайт сделал Тимур ОЧ</p>
+                <p>Тренируйтесь осознанно и следите за техникой выполнения упражнений.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Уведомление (Toast) вместо alert() -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-brand-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <span id="toast-message" class="text-sm font-medium">Уведомление</span>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Функция показа красивого уведомления (замена alert)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // База данных программ тренировок
+        const programsData = [
+            {
+                id: 'fullbody',
+                title: 'Взрывной Full-Body HIIT',
+                category: 'cardio',
+                categoryLabel: 'Кардио & HIIT',
+                duration: '35 мин',
+                level: 'Средний',
+                calories: '420 ккал',
+                image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80',
+                exercises: [
+                    { name: 'Берпи с выпрыгиванием', reps: '4 подхода × 40 сек', done: false },
+                    { name: 'Приседания с выпрыгиванием', reps: '4 подхода × 15 раз', done: false },
+                    { name: 'Скалолаз (Mountain Climbers)', reps: '4 подхода × 45 сек', done: false },
+                    { name: 'Отжимания от пола', reps: '3 подхода × 15 раз', done: false },
+                    { name: 'Планка на локтях', reps: '3 подхода × 60 сек', done: false }
+                ]
+            },
+            {
+                id: 'strength_upper',
+                title: 'Силовой верх тела',
+                category: 'strength',
+                categoryLabel: 'Силовые',
+                duration: '50 мин',
+                level: 'Продвинутый',
+                calories: '380 ккал',
+                image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80',
+                exercises: [
+                    { name: 'Жим гантелей лежа', reps: '4 подхода × 10 раз', done: false },
+                    { name: 'Подтягивания широким хватом', reps: '4 подхода × 8-10 раз', done: false },
+                    { name: 'Армейский жим стоя', reps: '3 подхода × 12 раз', done: false },
+                    { name: 'Тяга гантели в наклоне', reps: '3 подхода × 12 раз', done: false },
+                    { name: 'Сгибания на бицепс с гантелями', reps: '3 подхода × 15 раз', done: false }
+                ]
+            },
+            {
+                id: 'home_core',
+                title: 'Домашний рельеф и пресс',
+                category: 'home',
+                categoryLabel: 'Без инвентаря',
+                duration: '25 мин',
+                level: 'Новичок',
+                calories: '240 ккал',
+                image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80',
+                exercises: [
+                    { name: 'Скручивания на пресс', reps: '4 подхода × 20 раз', done: false },
+                    { name: 'Велосипед', reps: '3 подхода × 30 сек', done: false },
+                    { name: 'Обратные отжимания от стула', reps: '3 подхода × 15 раз', done: false },
+                    { name: 'Выпады назад на месте', reps: '3 подхода × 12 на ногу', done: false },
+                    { name: 'Боковая планка', reps: '2 подхода × 40 сек', done: false }
+                ]
+            },
+            {
+                id: 'legs_glutes',
+                title: 'Мощные ноги и ягодицы',
+                category: 'strength',
+                categoryLabel: 'Силовые',
+                duration: '45 мин',
+                level: 'Средний',
+                calories: '450 ккал',
+                image: 'https://images.unsplash.com/photo-1434608519344-49d77a699e1d?auto=format&fit=crop&w=600&q=80',
+                exercises: [
+                    { name: 'Классические приседания', reps: '4 подхода × 12 раз', done: false },
+                    { name: 'Румынская тяга', reps: '4 подхода × 12 раз', done: false },
+                    { name: 'Болгарские сплит-приседания', reps: '3 подхода × 10 на ногу', done: false },
+                    { name: 'Ягодичный мостик', reps: '4 подхода × 15 раз', done: false }
+                ]
+            },
+            {
+                id: 'morning_stretch',
+                title: 'Утренняя зарядка и мобильность',
+                category: 'home',
+                categoryLabel: 'Без инвентаря',
+                duration: '15 мин',
+                level: 'Новичок',
+                calories: '120 ккал',
+                image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80',
+                exercises: [
+                    { name: 'Кошка-Корова (разминка спины)', reps: '2 подхода × 10 раз', done: false },
+                    { name: 'Собака мордой вниз', reps: '3 подхода × 30 сек', done: false },
+                    { name: 'Глубокие приседания с паузой', reps: '2 подхода × 10 раз', done: false },
+                    { name: 'Вращения в плечевых суставах', reps: '2 подхода × 15 раз', done: false }
+                ]
+            },
+            {
+                id: 'tabata_burn',
+                title: 'Табата: Жиросжигание',
+                category: 'cardio',
+                categoryLabel: 'Кардио & HIIT',
+                duration: '20 мин',
+                level: 'Продвинутый',
+                calories: '350 ккал',
+                image: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=600&q=80',
+                exercises: [
+                    { name: 'Джампинг Джек (Jumping Jacks)', reps: '8 раундов (20с / 10с)', done: false },
+                    { name: 'Бег с высоким подниманием бедра', reps: '8 раундов (20с / 10с)', done: false },
+                    { name: 'Приседания сумо', reps: '8 раундов (20с / 10с)', done: false },
+                    { name: 'Отжимания с касанием плеч', reps: '8 раундов (20с / 10с)', done: false }
+                ]
+            }
+        ];
+
+        // Отрисовка карточек программ
+        function renderPrograms(filter = 'all') {
+            const grid = document.getElementById('programs-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? programsData 
+                : programsData.filter(p => p.category === filter);
+
+            filtered.forEach(prog => {
+                const card = document.createElement('div');
+                card.className = 'group bg-slate-900 border border-slate-800 hover:border-brand-500/50 rounded-3xl overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-lg';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img 
+                                src="${prog.image}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/4ade80?text=${encodeURIComponent(prog.title)}';"
+                                alt="${prog.title}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-slate-950/80 backdrop-blur-md text-brand-400 text-xs font-bold border border-slate-800">
+                                ${prog.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-3 text-xs text-slate-400 mb-2">
+                                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-brand-400"></i> ${prog.duration}</span>
+                                <span>•</span>
+                                <span class="flex items-center gap-1"><i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i> ${prog.calories}</span>
+                                <span>•</span>
+                                <span>${prog.level}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors">${prog.title}</h3>
+                            <p class="text-xs text-slate-400 mt-2">${prog.exercises.length} упражнений в комплексе</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="loadWorkoutPreset('${prog.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-brand-500 text-slate-200 hover:text-slate-950 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            В мой план
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Обработка кликов по фильтрам
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-brand-500', 'text-slate-950');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                e.target.classList.remove('bg-slate-800', 'text-slate-300');
+                e.target.classList.add('bg-brand-500', 'text-slate-950');
+                renderPrograms(e.target.dataset.filter);
+            });
+        });
+
+        // Состояние трекера упражнений
+        let currentExercises = JSON.parse(JSON.stringify(programsData[0].exercises));
+
+        function loadWorkoutPreset(presetId) {
+            const preset = programsData.find(p => p.id === presetId);
+            if (!preset) return;
+            currentExercises = JSON.parse(JSON.stringify(preset.exercises));
+            document.getElementById('active-workout-title').textContent = preset.title;
+            renderExercises();
+            showToast(`Программа «${preset.title}» загружена в план!`);
+            document.getElementById('timer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderExercises() {
+            const list = document.getElementById('exercise-list');
+            list.innerHTML = '';
+
+            if (currentExercises.length === 0) {
+                list.innerHTML = `<p class="text-center text-slate-500 text-sm py-6">Список пуст. Добавьте упражнение выше или выберите готовую программу.</p>`;
+            }
+
+            currentExercises.forEach((ex, index) => {
+                const item = document.createElement('div');
+                item.className = `flex items-center justify-between p-3.5 rounded-2xl border transition-all ${
+                    ex.done 
+                    ? 'bg-slate-950/60 border-brand-500/30 opacity-70' 
+                    : 'bg-slate-950 border-slate-800 hover:border-slate-700'
+                }`;
+
+                item.innerHTML = `
+                    <label class="flex items-center gap-3.5 cursor-pointer flex-1 select-none">
+                        <input type="checkbox" ${ex.done ? 'checked' : ''} onchange="toggleExercise(${index})" class="w-5 h-5 rounded-lg accent-brand-500 cursor-pointer">
+                        <div>
+                            <div class="text-sm font-semibold ${ex.done ? 'line-through text-slate-500' : 'text-white'}">${ex.name}</div>
+                            <div class="text-xs text-slate-400">${ex.reps}</div>
+                        </div>
+                    </label>
+                    <button onclick="removeExercise(${index})" class="p-2 text-slate-500 hover:text-rose-400 transition-colors" title="Удалить">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+
+            updateProgress();
+            lucide.createIcons();
+        }
+
+        function toggleExercise(index) {
+            currentExercises[index].done = !currentExercises[index].done;
+            renderExercises();
+            if (currentExercises.every(e => e.done) && currentExercises.length > 0) {
+                showToast('Поздравляем! Тренировка полностью завершена!');
+            }
+        }
+
+        function removeExercise(index) {
+            currentExercises.splice(index, 1);
+            renderExercises();
+        }
+
+        function updateProgress() {
+            const total = currentExercises.length;
+            const completed = currentExercises.filter(e => e.done).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('workout-progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-badge').textContent = `Выполнено: ${percent}%`;
+        }
+
+        // Добавление своего упражнения
+        document.getElementById('add-exercise-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('new-exercise-name');
+            const repsInput = document.getElementById('new-exercise-reps');
+            if (!nameInput.value.trim() || !repsInput.value.trim()) return;
+
+            currentExercises.push({
+                name: nameInput.value.trim(),
+                reps: repsInput.value.trim(),
+                done: false
+            });
+            nameInput.value = '';
+            repsInput.value = '';
+            renderExercises();
+            showToast('Упражнение добавлено в план');
+        });
+
+        // Логика таймера отдыха
+        let timerSeconds = 60;
+        let defaultSeconds = 60;
+        let timerInterval = null;
+        let isRunning = false;
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('timer-display').textContent = formatTime(timerSeconds);
+        }
+
+        function setTimer(seconds) {
+            pauseTimer();
+            defaultSeconds = seconds;
+            timerSeconds = seconds;
+            updateTimerDisplay();
+            document.getElementById('timer-status').textContent = 'Готов';
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            if (timerSeconds <= 0) timerSeconds = defaultSeconds;
+            isRunning = true;
+            const btn = document.getElementById('start-pause-btn');
+            btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i><span>Пауза</span>`;
+            document.getElementById('timer-status').textContent = 'Идет отсчет';
+            lucide.createIcons();
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                updateTimerDisplay();
+
+                if (timerSeconds <= 0) {
+                    pauseTimer();
+                    document.getElementById('timer-status').textContent = 'Время вышло!';
+                    showToast('Время отдыха вышло! Пора к следующему подходу.');
+                    playBeep();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            const btn = document.getElementById('start-pause-btn');
+            btn.innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current"></i><span>Старт</span>`;
+            document.getElementById('timer-status').textContent = 'Пауза';
+            lucide.createIcons();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = defaultSeconds;
+            updateTimerDisplay();
+            document.getElementById('timer-status').textContent = 'Готов';
+        }
+
+        // Звуковой сигнал через Web Audio API (без внешних файлов)
+        function playBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (e) {
+                // Игнорируем, если аудио заблокировано браузером
+            }
+        }
+
+        // Логика калькулятора ИМТ и калорий
+        let selectedGender = 'male';
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            const btnMale = document.getElementById('btn-male');
+            const btnFemale = document.getElementById('btn-female');
+
+            if (gender === 'male') {
+                btnMale.className = 'gender-btn py-2.5 rounded-xl bg-brand-500 text-slate-950 font-bold text-sm transition-all';
+                btnFemale.className = 'gender-btn py-2.5 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm transition-all';
+            } else {
+                btnFemale.className = 'gender-btn py-2.5 rounded-xl bg-brand-500 text-slate-950 font-bold text-sm transition-all';
+                btnMale.className = 'gender-btn py-2.5 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm transition-all';
+            }
+            calculateMetrics();
+        }
+
+        function calculateMetrics() {
+            const age = parseFloat(document.getElementById('calc-age').value) || 25;
+            const height = parseFloat(document.getElementById('calc-height').value) || 175;
+            const weight = parseFloat(document.getElementById('calc-weight').value) || 70;
+            const activity = parseFloat(document.getElementById('calc-activity').value) || 1.55;
+
+            // Расчет ИМТ
+            const heightM = height / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            const bmiEl = document.getElementById('res-bmi');
+            const statusEl = document.getElementById('res-bmi-status');
+            bmiEl.textContent = bmi;
+
+            if (bmi < 18.5) {
+                statusEl.textContent = 'Дефицит массы';
+                statusEl.className = 'px-2.5 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 text-xs font-bold';
+            } else if (bmi < 25) {
+                statusEl.textContent = 'Нормальный вес';
+                statusEl.className = 'px-2.5 py-0.5 rounded-lg bg-brand-500/20 text-brand-400 text-xs font-bold';
+            } else if (bmi < 30) {
+                statusEl.textContent = 'Избыточный вес';
+                statusEl.className = 'px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-bold';
+            } else {
+                statusEl.textContent = 'Ожирение';
+                statusEl.className = 'px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold';
+            }
+
+            // Формула Миффлина — Сан-Жеора
+            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+            bmr += selectedGender === 'male' ? 5 : -161;
+
+            const maintain = Math.round(bmr * activity);
+            const cut = Math.round(maintain * 0.8);
+            const bulk = Math.round(maintain * 1.15);
+
+            document.getElementById('res-maintain').textContent = `${maintain.toLocaleString('ru-RU')} ккал`;
+            document.getElementById('res-cut').textContent = `${cut.toLocaleString('ru-RU')} ккал`;
+            document.getElementById('res-bulk').textContent = `${bulk.toLocaleString('ru-RU')} ккал`;
+        }
+
+        // Инициализация при загрузке
+        renderPrograms();
+        renderExercises();
+        calculateMetrics();
+    </script>
+</body>
+</html>
+```
